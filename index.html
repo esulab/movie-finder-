@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mood Movie Finder 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6e0, #ffeaf4, #fff0f5);
+}
+
+.card {
+    background: rgba(255,255,255,0.8);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid pink;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 15px;
+    background: #ff9eb5;
+    color: white;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💗 Mood Movie Finder</h2>
+
+    <input id="mood" placeholder="sad, happy, romantic, bored">
+    <button onclick="findMovie()">Find Movie</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function findMovie() {
+    let mood = document.getElementById("mood").value.toLowerCase();
+    let result = document.getElementById("result");
+
+    let movies = {
+        sad: ["The Notebook", "A Star Is Born"],
+        happy: ["Legally Blonde", "Mamma Mia"],
+        romantic: ["Pride & Prejudice", "Before Sunrise"],
+        bored: ["Harry Potter", "Inception"]
+    };
+
+    if (movies[mood]) {
+        let pick = movies[mood][Math.floor(Math.random() * movies[mood].length)];
+        result.innerHTML = "Watch: <b>" + pick + "</b>";
+    } else {
+        result.innerHTML = "Try: sad, happy, romantic, bored 💕";
+    }
+}
+</script>
+
+</body>
+</html>
